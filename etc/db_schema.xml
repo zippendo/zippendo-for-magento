@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <!-- Nullable, no default, no index: an instant ADD COLUMN on MySQL 8 and MariaDB 10.3+, and every existing row
+         reads as "no choice". -->
+    <table name="quote" resource="checkout">
+        <column xsi:type="text" name="zippendo_service_point" nullable="true"
+                comment="Zippendo service point chosen at checkout (JSON)"/>
+    </table>
+    <table name="sales_order" resource="sales">
+        <column xsi:type="varchar" name="zippendo_service_code" nullable="true" length="255"
+                comment="Zippendo rate id, with |pointId for a service point"/>
+        <column xsi:type="text" name="zippendo_service_point" nullable="true"
+                comment="Zippendo service point of the order (JSON)"/>
+    </table>
+</schema>

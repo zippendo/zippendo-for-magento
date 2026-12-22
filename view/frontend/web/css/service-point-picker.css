@@ -1,0 +1,811 @@
+/* Zippendo service point picker, generated from its sources. Do not edit. */
+/* Inherits the theme's font and text colour; lines and tints mix that colour, so light and dark themes both read.
+   Accent and corner radius come from the host's PickerStyle (on Shopify the theme editor) as --zp-accent / --zp-radius
+   on the host element. Sizes are in em, not rem: Dawn and its forks set the root font to 62.5% (10px), which shrank
+   every rem-sized gap and control. */
+.zp-ps {
+  --zp-ps-accent: var(--zp-accent, #111111);
+  --zp-ps-accent-text: var(--zp-accent-text, #ffffff);
+  --zp-ps-radius: var(--zp-radius, 12px);
+  --zp-ps-radius-small: calc(var(--zp-ps-radius) * 0.6);
+  --zp-ps-line: rgba(127, 127, 127, 0.3);
+  --zp-ps-line-strong: rgba(127, 127, 127, 0.55);
+  --zp-ps-tint: rgba(127, 127, 127, 0.08);
+  margin: 0 0 1em;
+  color: inherit;
+  font: inherit;
+  line-height: 1.4;
+  text-align: start;
+}
+
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  .zp-ps {
+    --zp-ps-line: color-mix(in srgb, currentColor 20%, transparent);
+    --zp-ps-line-strong: color-mix(in srgb, currentColor 45%, transparent);
+    --zp-ps-tint: color-mix(in srgb, currentColor 6%, transparent);
+  }
+}
+
+.zp-ps,
+.zp-ps *,
+.zp-ps *::before,
+.zp-ps *::after {
+  box-sizing: border-box;
+}
+
+.zp-ps[hidden] {
+  display: none;
+}
+
+.zp-ps-title {
+  margin: 0 0 0.5em;
+  font-weight: 600;
+}
+
+.zp-ps-cards {
+  display: flex;
+  gap: 0.75em;
+}
+
+.zp-ps-card {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375em;
+  min-width: 0;
+  min-height: 5.5em;
+  padding: 0.75em 1em;
+  border: 2px solid var(--zp-ps-line);
+  border-radius: var(--zp-ps-radius);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.zp-ps-card:not(.zp-ps-card--checked):hover {
+  border-color: var(--zp-ps-line-strong);
+}
+
+.zp-ps-card--checked {
+  border-color: var(--zp-ps-accent);
+}
+
+/* Visually hidden but focusable: the card is the control the buyer sees. */
+.zp-ps-card__radio {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.zp-ps-card__label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25em;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Stretches the label over the whole card, so a click anywhere on it chooses it. */
+.zp-ps-card__label::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  bottom: -2px;
+  left: -2px;
+  border-radius: var(--zp-ps-radius);
+}
+
+.zp-ps-card__radio:focus-visible + .zp-ps-card__label::after {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.zp-ps-card__icon {
+  width: 1.75em;
+  height: 1.75em;
+}
+
+.zp-ps-card__point {
+  width: 100%;
+  font-size: 0.875em;
+  overflow-wrap: anywhere;
+}
+
+.zp-ps-card__name,
+.zp-ps-card__address,
+.zp-ps-card__actions {
+  margin: 0;
+}
+
+.zp-ps-card__name {
+  font-weight: 600;
+}
+
+.zp-ps-card__address {
+  opacity: 0.8;
+}
+
+/* Above the stretched label, so Change and Remove stay clickable. */
+.zp-ps-card__actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25em 1em;
+  margin-top: 0.375em;
+}
+
+.zp-ps-hint,
+.zp-ps-intro,
+.zp-ps-empty,
+.zp-ps-meta {
+  font-size: 0.875em;
+  opacity: 0.8;
+}
+
+.zp-ps-hint,
+.zp-ps-empty {
+  margin: 0.5em 0 0;
+}
+
+.zp-ps-intro {
+  margin: 0 0 0.75em;
+}
+
+.zp-ps-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5em;
+}
+
+.zp-ps-field {
+  display: flex;
+  flex: 1 1 8em;
+  flex-direction: column;
+  gap: 0.25em;
+  min-width: 0;
+}
+
+.zp-ps-field label {
+  font-size: 0.875em;
+}
+
+.zp-ps-input,
+.zp-ps-button {
+  min-height: 2.75em;
+  border-radius: var(--zp-ps-radius-small);
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.zp-ps-input {
+  width: 100%;
+  padding: 0.5em 0.75em;
+  border: 1px solid var(--zp-ps-line-strong);
+  background: transparent;
+  color: inherit;
+}
+
+.zp-ps-select {
+  position: relative;
+}
+
+.zp-ps-select .zp-ps-input {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 2.25em;
+  background-image: none;
+}
+
+.zp-ps-select__icon {
+  position: absolute;
+  top: 50%;
+  right: 0.75em;
+  width: 1em;
+  height: 1em;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.zp-ps-input option {
+  background-color: Canvas;
+  color: CanvasText;
+}
+
+.zp-ps-button {
+  padding: 0.5em 1.25em;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.zp-ps-button--secondary {
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+}
+
+.zp-ps-fields > .zp-ps-button {
+  flex: 1 0 auto;
+}
+
+.zp-ps-button--primary {
+  width: 100%;
+  border: 2px solid var(--zp-ps-accent);
+  background: var(--zp-ps-accent);
+  color: var(--zp-ps-accent-text);
+}
+
+.zp-ps-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.zp-ps [aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.zp-ps :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.zp-ps-error {
+  margin: 0.5em 0 0;
+  padding-left: 0.5em;
+  border-left: 3px solid #d72c0d;
+  font-size: 0.875em;
+}
+
+.zp-ps-group {
+  min-width: 0;
+  margin: 0 0 1em;
+  padding: 0;
+  border: 0;
+}
+
+.zp-ps-group legend {
+  margin-bottom: 0.5em;
+  padding: 0;
+  font-weight: 600;
+}
+
+.zp-ps-points {
+  display: grid;
+  gap: 0.5em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zp-ps-point {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.625em;
+  padding: 0.75em;
+  border: 2px solid var(--zp-ps-line);
+  border-radius: var(--zp-ps-radius-small);
+}
+
+.zp-ps-point--checked {
+  border-color: var(--zp-ps-accent);
+  background: var(--zp-ps-tint);
+}
+
+.zp-ps-point__radio {
+  align-self: start;
+  width: 1.125em;
+  height: 1.125em;
+  margin: 0.15em 0 0;
+  appearance: auto;
+  accent-color: var(--zp-ps-accent);
+}
+
+.zp-ps-point__label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625em;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.zp-ps-point__pin {
+  flex: none;
+  width: 1.3em;
+  height: 1.6em;
+}
+
+.zp-ps-point__text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.zp-ps-name {
+  font-weight: 600;
+}
+
+.zp-ps-chip {
+  flex: none;
+  margin-left: auto;
+  padding: 0.125em 0.5em;
+  border-radius: 999px;
+  background: var(--zp-ps-tint);
+  font-size: 0.8125em;
+  white-space: nowrap;
+}
+
+.zp-ps-hours {
+  grid-column: 2;
+  margin-top: 0.375em;
+  font-size: 0.875em;
+}
+
+/* Our own chevron: themes such as Dawn hide the browser's marker, others draw it as a text triangle. */
+.zp-ps-hours summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375em;
+  list-style: none;
+  cursor: pointer;
+}
+
+.zp-ps-hours summary::-webkit-details-marker {
+  display: none;
+}
+
+.zp-ps-hours__icon {
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+
+.zp-ps-hours[open] .zp-ps-hours__icon {
+  transform: rotate(180deg);
+}
+
+.zp-ps-hours__table {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.125em 1.5em;
+  margin: 0.5em 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.zp-ps-hours__table dt {
+  opacity: 0.7;
+}
+
+.zp-ps-hours__table dd {
+  margin: 0;
+}
+
+.zp-ps-hours__lines {
+  margin: 0.5em 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zp-ps-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75em;
+  margin-top: 0.75em;
+}
+
+.zp-ps-inline {
+  margin-top: 0.75em;
+  padding: 1em;
+  border: 1px solid var(--zp-ps-line);
+  border-radius: var(--zp-ps-radius);
+}
+
+.zp-ps-inline__list {
+  max-height: 24em;
+  margin-top: 0.75em;
+  overflow-y: auto;
+}
+
+/* The window: full screen below 750px with the map above the list, a centred two-column window above. Its
+   background comes from the page behind the picker (--zp-ps-bg), which the top layer does not inherit. */
+.zp-ps-dialog {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: var(--zp-ps-bg, Canvas);
+  color: inherit;
+  font: inherit;
+}
+
+.zp-ps-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.zp-ps-dialog__frame {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.zp-ps-dialog__head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 1em;
+  padding: 0.5em 0.5em 0.5em 1.25em;
+  border-bottom: 1px solid var(--zp-ps-line);
+}
+
+.zp-ps-dialog__title {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: 1.25em;
+  line-height: 1.3;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.zp-ps-dialog__close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75em;
+  height: 2.75em;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.zp-ps-dialog__close:hover {
+  background: var(--zp-ps-tint);
+}
+
+.zp-ps-dialog__close-icon {
+  width: 1.5em;
+  height: 1.5em;
+}
+
+.zp-ps-panel {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-areas: "search" "map" "list" "actions";
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  min-height: 0;
+}
+
+.zp-ps-panel__search {
+  grid-area: search;
+  padding: 1em 1.25em 0.75em;
+}
+
+.zp-ps-panel__map {
+  position: relative;
+  grid-area: map;
+  height: 40vh;
+  border-top: 1px solid var(--zp-ps-line);
+  border-bottom: 1px solid var(--zp-ps-line);
+  background: var(--zp-ps-tint);
+}
+
+.zp-ps-panel__list {
+  grid-area: list;
+  min-height: 0;
+  padding: 1em 1.25em;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.zp-ps-panel__actions {
+  grid-area: actions;
+  padding: 0.75em 1.25em 1em;
+  border-top: 1px solid var(--zp-ps-line);
+}
+
+.zp-ps-panel__actions:empty {
+  display: none;
+}
+
+.zp-ps-panel__actions > .zp-ps-error {
+  margin: 0 0 0.75em;
+}
+
+.zp-ps-map {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+@media (min-width: 750px) {
+  .zp-ps-dialog {
+    width: min(68em, calc(100% - 2em));
+    height: min(44em, calc(100% - 2em));
+    margin: auto;
+    border-radius: var(--zp-ps-radius);
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.25);
+  }
+
+  .zp-ps-panel {
+    grid-template-areas: "search map" "list map" "actions map";
+    grid-template-columns: minmax(0, 26em) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  .zp-ps-panel__map {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+    border-top: 0;
+    border-bottom: 0;
+    border-left: 1px solid var(--zp-ps-line);
+  }
+}
+
+.zp-ps-dialog[data-map="none"] .zp-ps-panel__map {
+  display: none;
+}
+
+@media (min-width: 750px) {
+  .zp-ps-dialog[data-map="none"] {
+    width: min(36em, calc(100% - 2em));
+  }
+
+  .zp-ps-dialog[data-map="none"] .zp-ps-panel {
+    grid-template-areas: "search" "list" "actions";
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .zp-ps-dialog[open] {
+    animation: zp-ps-enter 0.18s ease-out;
+  }
+
+  .zp-ps-card,
+  .zp-ps-point {
+    transition:
+      border-color 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  .zp-ps-hours__icon {
+    transition: transform 0.15s ease;
+  }
+}
+
+@keyframes zp-ps-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.75em);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.zp-ps-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The checkout mount (inline.ts), appended after picker.css in the browser bundle's stylesheet. Kept out of
+   picker.css, which Shopify's theme build copies as the cart's stylesheet: the cart needs none of these rules. */
+
+.zp-ps-checkout {
+  margin: 0.75em 0;
+}
+
+.zp-ps-checkout__box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em 1em;
+  padding: 0.75em 1em;
+  border: 2px solid var(--zp-ps-line);
+  border-radius: var(--zp-ps-radius);
+}
+
+.zp-ps-checkout__point {
+  flex: 1 1 12em;
+  min-width: 0;
+}
+
+.zp-ps-checkout__name {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.zp-ps-checkout__address {
+  margin: 0.25em 0 0;
+  font-size: 0.875em;
+  opacity: 0.8;
+  overflow-wrap: anywhere;
+}
+
+.zp-ps-checkout__box .zp-ps-error {
+  flex-basis: 100%;
+}
+
+/* The window has no search fields, so the search row holds only progress or a failure, and nothing most of the time. */
+.zp-ps-checkout .zp-ps-panel__search:empty {
+  display: none;
+}
+
+/* Host isolation. The mount sits inside the checkout's own containers, whose rules reach in: WooCommerce 10.9's classic
+   checkout prints it in `ul#shipping_method li` inside the review table's `tfoot td` (`font-weight: 700` on the cell;
+   on `li` a margin and `line-height: 1.5em`; `li label { display: inline }`, which broke a point's row apart; a margin
+   on `li input`), its block theme stylesheet adds `.woocommerce-page label { margin-bottom: .7em }`, Twenty
+   Twenty-Five outlines any `:focus`, and Luma puts margins on `ul > li` and `input[type="radio"]` and paints
+   `button:focus, button:active`. So the root sets what a cell passes down, and the rules below restate the picker's
+   own values for the properties such rules set. `:not(#zp-ps-weight)` matches every element and counts as an ID, so
+   these outrank host rules with one ID. Only the checkout bundle carries them; the Shopify cart's stylesheet is
+   picker.css alone. */
+.zp-ps-checkout:not(#zp-ps-weight) {
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1.4;
+  text-indent: 0;
+  text-transform: none;
+  white-space: normal;
+  word-spacing: normal;
+}
+
+.zp-ps-checkout:not(#zp-ps-weight) .zp-ps-checkout__name {
+  margin: 0;
+  font-weight: 600;
+}
+
+.zp-ps-checkout:not(#zp-ps-weight) .zp-ps-checkout__address {
+  margin: 0.25em 0 0;
+}
+
+.zp-ps-checkout:not(#zp-ps-weight) .zp-ps-points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zp-ps-checkout:not(#zp-ps-weight) .zp-ps-point {
+  margin: 0;
+  padding: 0.75em;
+  line-height: inherit;
+  list-style: none;
+}
+
+.zp-ps-checkout:not(#zp-ps-weight) .zp-ps-point__radio {
+  margin: 0.15em 0 0;
+}
+
+.zp-ps-checkout:not(#zp-ps-weight) .zp-ps-point__label {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+/* The carrier's pin is an `img`, which WooCommerce's `.woocommerce img { height: auto; max-width: 100% }` and a theme's
+   own `img` rules (display, margins, borders, rounded corners, shadows) reach. */
+.zp-ps-checkout:not(#zp-ps-weight) .zp-ps-point__pin {
+  display: block;
+  width: 1.3em;
+  height: 1.6em;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Opening hours start at the name and address: past the pin's width and the label's gap, divided by this element's font
+   size. Not in picker.css, because the Shopify cart keeps the look live stores have until a cart change ships. */
+.zp-ps-checkout:not(#zp-ps-weight) .zp-ps-hours {
+  margin: 0.375em 0 0 calc((1.3em + 0.625em) / 0.875);
+  padding: 0;
+}
+
+.zp-ps-checkout:not(#zp-ps-weight) .zp-ps-hours__table dt,
+.zp-ps-checkout:not(#zp-ps-weight) .zp-ps-hours__table dd {
+  margin: 0;
+  font-weight: inherit;
+}
+
+.zp-ps-checkout:not(#zp-ps-weight) .zp-ps-hours__lines {
+  margin: 0.5em 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zp-ps-checkout:not(#zp-ps-weight) .zp-ps-hours__lines > li {
+  margin: 0;
+  padding: 0;
+  line-height: inherit;
+}
+
+.zp-ps-checkout:not(#zp-ps-weight) .zp-ps-dialog__close {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+}
+
+.zp-ps-checkout:not(#zp-ps-weight) .zp-ps-dialog__close:hover {
+  background: var(--zp-ps-tint);
+}
+
+.zp-ps-checkout:not(#zp-ps-weight) .zp-ps-link {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+}
+
+.zp-ps-checkout:not(#zp-ps-weight) .zp-ps-button {
+  margin: 0;
+  box-shadow: none;
+}
+
+.zp-ps-checkout:not(#zp-ps-weight) .zp-ps-button--primary {
+  border: 2px solid var(--zp-ps-accent);
+  background: var(--zp-ps-accent);
+  color: var(--zp-ps-accent-text);
+}
+
+.zp-ps-checkout:not(#zp-ps-weight) .zp-ps-button--secondary {
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+}
+
+/* A click or tap focuses too (opening the window focuses its close button); only keyboard focus is outlined. */
+.zp-ps-checkout:not(#zp-ps-weight) :focus:not(:focus-visible) {
+  outline: 0;
+}

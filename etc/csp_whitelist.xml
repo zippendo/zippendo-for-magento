@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<!--
+    The Google map in the service point picker, which loads only when the merchant saved their own Google Maps key in
+    Zippendo. Magento 2.4.7 and later enforce the checkout's policy, so every host the map loads from is listed here.
+    Carrier pins are data: images, which Magento's own image policy allows.
+-->
+<csp_whitelist xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Csp:etc/csp_whitelist.xsd">
+    <policies>
+        <policy id="script-src">
+            <values>
+                <value id="zippendo-google-maps" type="host">maps.googleapis.com</value>
+            </values>
+        </policy>
+        <policy id="connect-src">
+            <values>
+                <value id="zippendo-google-maps" type="host">maps.googleapis.com</value>
+            </values>
+        </policy>
+        <policy id="img-src">
+            <values>
+                <value id="zippendo-google-maps" type="host">maps.googleapis.com</value>
+                <value id="zippendo-google-maps-static" type="host">maps.gstatic.com</value>
+            </values>
+        </policy>
+        <policy id="style-src">
+            <values>
+                <value id="zippendo-google-maps-fonts" type="host">fonts.googleapis.com</value>
+            </values>
+        </policy>
+        <policy id="font-src">
+            <values>
+                <value id="zippendo-google-maps-fonts" type="host">fonts.gstatic.com</value>
+            </values>
+        </policy>
+    </policies>
+</csp_whitelist>

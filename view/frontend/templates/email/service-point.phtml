@@ -1,0 +1,18 @@
+<?php
+/**
+ * @var \Zippendo\Shipping\Block\Order\ServicePointTotal $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$point = $block->getServicePoint();
+?>
+<?php if ($point !== null): ?>
+    <tr class="zippendo-service-point">
+        <td colspan="3" style="text-align: left;">
+            <strong><?= $escaper->escapeHtml(__('Service point')) ?></strong><br />
+            <?= $escaper->escapeHtml($point['name']) ?>
+            <?php foreach ($point['lines'] as $line): ?>
+                <br /><?= $escaper->escapeHtml($line) ?>
+            <?php endforeach; ?>
+        </td>
+    </tr>
+<?php endif; ?>

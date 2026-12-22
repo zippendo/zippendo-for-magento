@@ -1,0 +1,33 @@
+{
+  "name": "zippendo/module-shipping",
+  "description": "Live shipping rates and service point selection at your Magento 2 checkout, and new orders in Zippendo within seconds.",
+  "type": "magento2-module",
+  "license": "MIT",
+  "keywords": ["magento", "magento2", "shipping", "service point", "parcel shop", "zippendo"],
+  "homepage": "https://github.com/zippendo/zippendo-for-magento",
+  "support": {
+    "issues": "https://github.com/zippendo/zippendo-for-magento/issues",
+    "source": "https://github.com/zippendo/zippendo-for-magento",
+    "docs": "https://zippendo.com/docs/order-channels/magento-checkout"
+  },
+  "require": {
+    "php": ">=8.1",
+    "laminas/laminas-uri": "^2.9",
+    "magento/framework": "^103.0.6",
+    "magento/module-backend": "^102.0.6",
+    "magento/module-checkout": "^100.4.6",
+    "magento/module-config": "^101.2.6",
+    "magento/module-directory": "^100.4.6",
+    "magento/module-quote": "^101.2.6",
+    "magento/module-sales": "^103.0.6",
+    "magento/module-shipping": "^100.4.6",
+    "magento/module-store": "^101.1.6",
+    "magento/module-ui": "^101.2.6"
+  },
+  "autoload": {
+    "files": ["registration.php"],
+    "psr-4": {
+      "Zippendo\\Shipping\\": ""
+    }
+  }
+}

@@ -1,0 +1,25 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$viewModel = $block->getData('view_model');
+$point = $viewModel instanceof \Zippendo\Shipping\ViewModel\OrderServicePoint
+    ? $viewModel->forLayout($block->getData())
+    : null;
+?>
+<?php if ($point !== null): ?>
+    <section class="admin__page-section zippendo-service-point">
+        <div class="admin__page-section-title">
+            <span class="title"><?= $escaper->escapeHtml(__('Service point')) ?></span>
+        </div>
+        <div class="admin__page-section-content">
+            <address>
+                <strong><?= $escaper->escapeHtml($point['name']) ?></strong>
+                <?php foreach ($point['lines'] as $line): ?>
+                    <br /><?= $escaper->escapeHtml($line) ?>
+                <?php endforeach; ?>
+            </address>
+        </div>
+    </section>
+<?php endif; ?>

@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Api/etc/extension_attributes.xsd">
+    <extension_attributes for="Magento\Sales\Api\Data\OrderInterface">
+        <attribute code="zippendo_service_code" type="string"/>
+        <attribute code="zippendo_service_point" type="string"/>
+    </extension_attributes>
+    <!-- Set by the checkout's picker; only a request carrying it as true is refused without a point. -->
+    <extension_attributes for="Magento\Checkout\Api\Data\ShippingInformationInterface">
+        <attribute code="zippendo_picker" type="boolean"/>
+    </extension_attributes>
+</config>

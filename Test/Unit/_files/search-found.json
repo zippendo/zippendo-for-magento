@@ -1,0 +1,39 @@
+{
+  "kind": "found",
+  "rates": [
+    {
+      "rateId": "p__gls_dk__shop-delivery__cmxf5grf300174xq0wj4k4080",
+      "label": "",
+      "points": [
+        {
+          "id": "95558",
+          "name": "Netto Østerbrogade",
+          "address1": "Østerbrogade 120",
+          "postalCode": "2100",
+          "city": "København Ø",
+          "countryCode": "DK",
+          "lat": 55.7101,
+          "lng": 12.5781,
+          "distance": 320,
+          "openingHours": ["Man-Fre: 08:00-22:00", "Lør-Søn: 08:00-21:00"]
+        },
+        {
+          "id": "95561",
+          "name": "Føtex Trianglen",
+          "address1": "Blegdamsvej 1",
+          "postalCode": "2100",
+          "city": "København Ø",
+          "countryCode": "DK",
+          "lat": 55.6995,
+          "lng": 12.5763,
+          "distance": 870
+        }
+      ],
+      "pin": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAB/A=="
+    }
+  ],
+  "map": {
+    "googleMapsApiKey": "AIzaSyD-shop-key",
+    "pins": {}
+  }
+}

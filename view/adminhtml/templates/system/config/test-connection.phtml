@@ -1,0 +1,11 @@
+<?php
+/**
+ * @var \Zippendo\Shipping\Block\Adminhtml\TestConnectionButton $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+?>
+<button type="button" class="action-default"
+        data-mage-init="<?= $escaper->escapeHtmlAttr($block->getWidgetInit()) ?>">
+    <span><?= $escaper->escapeHtml(__('Test connection')) ?></span>
+</button>
+<div role="status" aria-live="polite" data-role="zippendo-connection-result"></div>

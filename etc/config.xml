@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <carriers>
+            <zippendo>
+                <active>0</active>
+                <title>Shipping</title>
+                <api_url>https://api.zippendo.com</api_url>
+                <checkout_token backend_model="Magento\Config\Model\Config\Backend\Encrypted"/>
+                <fallback_enabled>0</fallback_enabled>
+                <fallback_price>0</fallback_price>
+                <fallback_title/>
+                <sallowspecific>0</sallowspecific>
+                <model>Zippendo\Shipping\Model\Carrier\Zippendo</model>
+            </zippendo>
+        </carriers>
+        <dev>
+            <js>
+                <!-- The picker and its map script ship minified from their build; a second pass by the store's
+                     minifier gains nothing, and its regex scanner is one bundle change away from breaking the picker.
+                     The entry is a pattern, so it covers service-point-picker-map.js too. -->
+                <minify_exclude>
+                    <zippendo_picker>Zippendo_Shipping/js/service-point-picker</zippendo_picker>
+                </minify_exclude>
+            </js>
+        </dev>
+    </default>
+</config>

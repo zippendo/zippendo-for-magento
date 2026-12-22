@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- Sensitive: app:config:dump writes the token to env.php, never to the shared config.php. -->
+    <type name="Magento\Config\Model\Config\TypePool">
+        <arguments>
+            <argument name="sensitive" xsi:type="array">
+                <item name="carriers/zippendo/checkout_token" xsi:type="string">1</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Checkout\Api\ShippingInformationManagementInterface">
+        <plugin name="zippendo_require_service_point"
+                type="Zippendo\Shipping\Plugin\Checkout\ShippingInformationManagementPlugin"/>
+    </type>
+    <type name="Magento\Sales\Api\OrderRepositoryInterface">
+        <plugin name="zippendo_order_service_point" type="Zippendo\Shipping\Plugin\Sales\OrderRepositoryPlugin"/>
+    </type>
+    <!-- The view model is built on the admin order page too, where a checkout session must never start. -->
+    <type name="Zippendo\Shipping\ViewModel\OrderServicePoint">
+        <arguments>
+            <argument name="checkoutSession" xsi:type="object">Magento\Checkout\Model\Session\Proxy</argument>
+        </arguments>
+    </type>
+</config>

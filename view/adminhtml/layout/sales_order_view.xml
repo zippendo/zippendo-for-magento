@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <!-- Core renders order_additional_info right under "Payment & Shipping Method"; the shipping block has no
+             slot of its own. -->
+        <referenceContainer name="order_additional_info">
+            <block class="Magento\Framework\View\Element\Template" name="zippendo.service.point"
+                   template="Zippendo_Shipping::order/service-point.phtml">
+                <arguments>
+                    <argument name="view_model"
+                              xsi:type="object">Zippendo\Shipping\ViewModel\OrderServicePoint</argument>
+                    <argument name="order_source" xsi:type="string">registry</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

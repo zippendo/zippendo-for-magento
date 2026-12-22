@@ -1,0 +1,13 @@
+{
+    "quote": {
+        "column": {
+            "zippendo_service_point": true
+        }
+    },
+    "sales_order": {
+        "column": {
+            "zippendo_service_code": true,
+            "zippendo_service_point": true
+        }
+    }
+}

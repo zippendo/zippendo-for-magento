@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="carriers">
+            <group id="zippendo" translate="label" type="text" sortOrder="5" showInDefault="1" showInWebsite="1"
+                   showInStore="1">
+                <label>Zippendo</label>
+                <field id="active" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1"
+                       canRestore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="title" translate="label comment" type="text" sortOrder="20" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Title</label>
+                    <comment>The name your customers see next to each Zippendo shipping method at checkout, for example "Shipping" or your shop's name.</comment>
+                </field>
+                <!-- Not shown: declared only so `bin/magento config:set` accepts the path, which development uses
+                     to point the module at another Zippendo API. -->
+                <field id="api_url" type="text" sortOrder="25" showInDefault="0" showInWebsite="0" showInStore="0">
+                    <label>API address</label>
+                </field>
+                <field id="checkout_token" translate="label comment" type="obscure" sortOrder="30" showInDefault="1"
+                       showInWebsite="1">
+                    <label>Checkout token</label>
+                    <comment>In Zippendo, open your Magento webshop under Order channels and click Generate token on the Orders &amp; checkout tab. Copy the token straight away: Zippendo shows it only once.</comment>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                </field>
+                <field id="test_connection" translate="label" sortOrder="40" showInDefault="1" showInWebsite="1">
+                    <label>Connection</label>
+                    <frontend_model>Zippendo\Shipping\Block\Adminhtml\TestConnectionButton</frontend_model>
+                </field>
+                <field id="fallback_enabled" translate="label comment" type="select" sortOrder="50" showInDefault="1"
+                       showInWebsite="1" canRestore="1">
+                    <label>Fallback rate</label>
+                    <comment>Show one shipping method at a fixed price when Zippendo's shipping rates can't be loaded, so your customers can still check out.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="fallback_title" translate="label comment" type="text" sortOrder="60" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Fallback rate label</label>
+                    <comment>The name your customers see for this rate at checkout. Leave it empty to show "Standard delivery".</comment>
+                    <depends>
+                        <field id="fallback_enabled">1</field>
+                    </depends>
+                </field>
+                <field id="fallback_price" translate="label comment" type="text" sortOrder="70" showInDefault="1"
+                       showInWebsite="1" canRestore="1">
+                    <label>Fallback rate cost</label>
+                    <comment>Flat cost charged for the fallback rate, in the base currency.</comment>
+                    <validate>validate-number validate-zero-or-greater</validate>
+                    <depends>
+                        <field id="fallback_enabled">1</field>
+                    </depends>
+                </field>
+                <field id="sort_order" translate="label" type="text" sortOrder="80" showInDefault="1" showInWebsite="1">
+                    <label>Sort order</label>
+                    <validate>validate-number validate-zero-or-greater</validate>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <!-- Global, not frontend: admin-created and API orders get their service code too. -->
+    <event name="sales_model_service_quote_submit_before">
+        <observer name="zippendo_copy_service_point_to_order"
+                  instance="Zippendo\Shipping\Observer\CopyServicePointToOrder"/>
+    </event>
+    <!-- Dispatched by the admin's order edit and reorder only. -->
+    <event name="sales_convert_order_to_quote">
+        <observer name="zippendo_copy_service_point_to_quote"
+                  instance="Zippendo\Shipping\Observer\CopyServicePointToQuote"/>
+    </event>
+    <!-- Magento_Multishipping's; an event name is only a string, so a store without that module never
+         dispatches it. -->
+    <event name="checkout_type_multishipping_create_orders_single">
+        <observer name="zippendo_copy_service_code_to_multishipping_order"
+                  instance="Zippendo\Shipping\Observer\CopyServiceCodeToMultishippingOrder"/>
+    </event>
+    <!-- After the commit, so Zippendo never pulls an order the store may still roll back. -->
+    <event name="sales_order_save_commit_after">
+        <observer name="zippendo_notify_order_changed" instance="Zippendo\Shipping\Observer\NotifyZippendo"/>
+    </event>
+    <!-- An address edited on its own (admin, REST) saves no order. One instance takes both events: before the save it
+         notes whether the address already had a row. -->
+    <event name="sales_order_address_save_before">
+        <observer name="zippendo_note_existing_order_address"
+                  instance="Zippendo\Shipping\Observer\NotifyZippendoOfAddressChange"/>
+    </event>
+    <event name="sales_order_address_save_commit_after">
+        <observer name="zippendo_notify_order_address_changed"
+                  instance="Zippendo\Shipping\Observer\NotifyZippendoOfAddressChange"/>
+    </event>
+</config>
